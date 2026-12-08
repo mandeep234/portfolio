@@ -32,7 +32,7 @@ export function Contact() {
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 max-w-4xl mx-auto">
-          <ParallaxLayer offset={20}>
+          <ParallaxLayer offset={20} className="min-w-0">
             <SpotlightBentoCard maxTilt={4} className="p-5 sm:p-6 md:p-7 glass-elevated">
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -104,7 +104,7 @@ export function Contact() {
             </SpotlightBentoCard>
           </ParallaxLayer>
 
-          <ParallaxLayer offset={-16} className="space-y-5">
+          <ParallaxLayer offset={-16} className="space-y-5 min-w-0">
             <motion.div
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}

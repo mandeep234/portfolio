@@ -108,10 +108,10 @@ export function Hero() {
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-14 sm:pt-28 sm:pb-20 md:py-28 lg:py-32 w-full">
-        <div className="grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-8 items-center">
           <motion.div
             style={{ y: textY, opacity: textOpacity }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 min-w-0 w-full"
           >
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -209,7 +209,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.94, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.35 }}
-            className="lg:col-span-6"
+            className="lg:col-span-6 min-w-0 w-full"
           >
             <HeroCore3D />
           </motion.div>

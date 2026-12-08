@@ -526,7 +526,7 @@ export function HeroCore3D() {
   };
 
   return (
-    <div ref={ref} className="relative w-full h-[460px] sm:h-[520px] lg:h-[580px] rounded-2xl sm:rounded-3xl glass-elevated overflow-hidden flex flex-col">
+    <div ref={ref} className="relative w-full max-w-full min-w-0 h-[480px] sm:h-[540px] lg:h-[580px] rounded-2xl sm:rounded-3xl glass-elevated overflow-hidden flex flex-col">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -581,7 +581,7 @@ export function HeroCore3D() {
       </div>
 
       {/* Interactive 3D Stage */}
-      <div className="relative flex-1 min-h-0">
+      <div className="relative flex-1 min-h-0 w-full overflow-hidden">
         {inView && (
           <Canvas camera={{ position: [0, 0.35, isCompactStage ? 6.8 : 6.2], fov: 44 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
             <ambientLight intensity={isDark ? 0.55 : 0.85} />
@@ -614,9 +614,9 @@ export function HeroCore3D() {
       </div>
 
       {/* Bottom Resume Telemetry Panel */}
-      <div className="relative z-20 p-3.5 sm:p-4 pt-0">
+      <div className="relative z-20 p-3 sm:p-4 pt-0 min-w-0 w-full">
         {/* Pillar Quick Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 no-scrollbar">
+        <div className="flex flex-wrap items-center gap-1.5 pb-2 mb-1">
           {RESUME_PILLARS.map(pillar => {
             const active = pillar.id === selectedId;
             return (
@@ -624,7 +624,7 @@ export function HeroCore3D() {
                 key={pillar.id}
                 type="button"
                 onClick={() => handleSelectPillar(pillar.id)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-mono whitespace-nowrap transition-all cursor-pointer shrink-0 ${
+                className={`px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-mono whitespace-nowrap transition-all cursor-pointer ${
                   active
                     ? 'bg-tuscan text-carbon font-semibold shadow-sm'
                     : 'glass text-ink-muted hover:text-ink'

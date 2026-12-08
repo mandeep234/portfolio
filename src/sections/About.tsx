@@ -24,8 +24,8 @@ export function About() {
           description="A senior frontend-focused full-stack developer with a passion for building exceptional digital products."
         />
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
-          <ParallaxLayer offset={35} className="lg:col-span-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
+          <ParallaxLayer offset={35} className="lg:col-span-5 min-w-0">
             <SpotlightBentoCard maxTilt={7} className="p-5 sm:p-7 md:p-8 glass-elevated">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
                 <span className="px-3 py-1 rounded-full text-[11px] font-mono bg-tuscan/20 text-accent-ink border border-tuscan/40">
@@ -62,7 +62,7 @@ export function About() {
             </SpotlightBentoCard>
           </ParallaxLayer>
 
-          <ParallaxLayer offset={-22} className="lg:col-span-7">
+          <ParallaxLayer offset={-22} className="lg:col-span-7 min-w-0">
             <div className="space-y-4 text-ink-muted leading-relaxed text-base md:text-lg mb-8">
               {portfolioData.about.split('\n\n').map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
