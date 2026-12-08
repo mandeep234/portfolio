@@ -26,8 +26,8 @@ export function About() {
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-16">
           <ParallaxLayer offset={35} className="lg:col-span-5">
-            <SpotlightBentoCard maxTilt={7} className="p-7 md:p-8 glass-elevated">
-              <div className="flex items-center justify-between mb-6">
+            <SpotlightBentoCard maxTilt={7} className="p-5 sm:p-7 md:p-8 glass-elevated">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
                 <span className="px-3 py-1 rounded-full text-[11px] font-mono bg-tuscan/20 text-accent-ink border border-tuscan/40">
                   EXECUTIVE PROFILE
                 </span>
@@ -37,9 +37,9 @@ export function About() {
                 </span>
               </div>
 
-              <div className="relative py-8 flex flex-col items-center text-center">
-                <div className="relative w-32 h-32 rounded-3xl bg-chip border border-tuscan/45 flex items-center justify-center mb-5 shadow-xl glow-tuscan">
-                  <span className="text-4xl font-bold font-display text-gradient-gold">{'<MS/>'}</span>
+              <div className="relative py-5 sm:py-8 flex flex-col items-center text-center">
+                <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl sm:rounded-3xl bg-chip border border-tuscan/45 flex items-center justify-center mb-4 sm:mb-5 shadow-xl glow-tuscan">
+                  <span className="text-3xl sm:text-4xl font-bold font-display text-gradient-gold">{'<MS/>'}</span>
                   <div className="absolute -inset-2 rounded-[1.75rem] border border-hairline pointer-events-none" />
                 </div>
                 <h3 className="text-2xl font-bold text-ink mb-1">{portfolioData.name}</h3>

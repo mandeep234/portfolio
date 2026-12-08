@@ -73,9 +73,9 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.92, y: 20 }}
         onClick={e => e.stopPropagation()}
-        className="glass-elevated rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+        className="glass-elevated rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto"
       >
-        <div className="relative h-56 overflow-hidden">
+        <div className="relative h-44 sm:h-56 overflow-hidden">
           <img src={project.image} alt={project.title} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-carbon/90 to-transparent" />
           <button
@@ -86,8 +86,8 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-6 md:p-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-ink mb-1">{project.title}</h2>
+        <div className="p-5 sm:p-6 md:p-8">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-ink mb-1">{project.title}</h2>
           <p className="text-sm text-accent-ink font-mono mb-4">{project.type}</p>
           <p className="text-ink-muted mb-6 leading-relaxed">{project.description}</p>
 
@@ -112,7 +112,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             </div>
           </div>
 
-          <div className="flex gap-3 mt-8">
+          <div className="flex flex-wrap gap-3 mt-6 sm:mt-8">
             <Button variant="primary" size="sm" icon={<ExternalLink className="w-4 h-4" />}>Live Demo</Button>
             <Button variant="secondary" size="sm" icon={<Globe className="w-4 h-4" />}>Source Code</Button>
           </div>
@@ -161,7 +161,7 @@ export function Projects() {
           ))}
         </div>
 
-        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           <AnimatePresence mode="popLayout">
             {filtered.map((project, i) => (
               <ProjectCard key={project.id} project={project} index={i} onSelect={setSelected} />

@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useRef,
   useState,
   type MouseEvent,
@@ -14,6 +15,24 @@ import {
   useMotionValue,
 } from 'framer-motion';
 
+function useMediaMatch(query: string, defaultValue: boolean) {
+  const [matches, setMatches] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return defaultValue;
+    return window.matchMedia(query).matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mql = window.matchMedia(query);
+    const onChange = (e: MediaQueryListEvent) => setMatches(e.matches);
+    setMatches(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, [query]);
+
+  return matches;
+}
+
 interface SpotlightBentoCardProps {
   children: ReactNode;
   className?: string;
@@ -21,7 +40,7 @@ interface SpotlightBentoCardProps {
   onClick?: () => void;
 }
 
-/** 21st.dev-style Spotlight + 3D perspective card adapting to Dark & Light modes */
+/** 21st.dev-style Spotlight + 3D perspective card adapting to Dark & Light modes and touch devices */
 export function SpotlightBentoCard({
   children,
   className = '',
@@ -29,6 +48,7 @@ export function SpotlightBentoCard({
   onClick,
 }: SpotlightBentoCardProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const canHover = useMediaMatch('(hover: hover) and (pointer: fine)', true);
   const [hovered, setHovered] = useState(false);
   const [spot, setSpot] = useState({ x: 50, y: 50 });
 
@@ -45,6 +65,7 @@ export function SpotlightBentoCard({
   });
 
   const onMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (!canHover) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -66,26 +87,30 @@ export function SpotlightBentoCard({
       <motion.div
         ref={ref}
         onMouseMove={onMouseMove}
-        onMouseEnter={() => setHovered(true)}
+        onMouseEnter={() => canHover && setHovered(true)}
         onMouseLeave={onMouseLeave}
         onClick={onClick}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
+        style={canHover ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
         className={`relative h-full glass rounded-2xl overflow-hidden transition-colors duration-300 ${className}`}
       >
-        <div
-          className="pointer-events-none absolute inset-0 transition-opacity duration-300 z-10"
-          style={{
-            opacity: hovered ? 1 : 0,
-            background: `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, var(--spotlight-core), var(--spotlight-edge) 45%, transparent 75%)`,
-          }}
-        />
-        <div
-          className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-10"
-          style={{
-            opacity: hovered ? 1 : 0,
-            boxShadow: 'inset 0 0 0 1px var(--border-accent)',
-          }}
-        />
+        {canHover && (
+          <>
+            <div
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300 z-10"
+              style={{
+                opacity: hovered ? 1 : 0,
+                background: `radial-gradient(380px circle at ${spot.x}% ${spot.y}%, var(--spotlight-core), var(--spotlight-edge) 45%, transparent 75%)`,
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-10"
+              style={{
+                opacity: hovered ? 1 : 0,
+                boxShadow: 'inset 0 0 0 1px var(--border-accent)',
+              }}
+            />
+          </>
+        )}
         <div className="relative z-20 h-full">{children}</div>
       </motion.div>
     </div>
@@ -98,15 +123,18 @@ interface ParallaxLayerProps {
   className?: string;
 }
 
-/** Scroll-linked vertical parallax layer */
+/** Scroll-linked vertical parallax layer (responsive: gentle on mobile to prevent stacked overlap) */
 export function ParallaxLayer({ children, offset = 40, className = '' }: ParallaxLayerProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const isDesktop = useMediaMatch('(min-width: 1024px)', true);
+  const effectiveOffset = isDesktop ? offset : Math.sign(offset) * Math.min(Math.abs(offset), 8);
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
 
-  const rawY = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
+  const rawY = useTransform(scrollYProgress, [0, 1], [effectiveOffset, -effectiveOffset]);
   const y = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.4 });
 
   return (
@@ -147,11 +175,11 @@ function VelocityMarqueeRow({
 
   return (
     <div className="overflow-hidden whitespace-nowrap flex select-none">
-      <motion.div className="flex shrink-0 items-center gap-6 py-2" style={{ x }}>
+      <motion.div className="flex shrink-0 items-center gap-4 sm:gap-6 py-1.5 sm:py-2" style={{ x }}>
         {repeated.map((item, idx) => (
           <span
             key={idx}
-            className={`inline-flex items-center gap-6 text-xs sm:text-sm font-mono tracking-[0.2em] uppercase ${
+            className={`inline-flex items-center gap-4 sm:gap-6 text-[11px] sm:text-sm font-mono tracking-[0.16em] sm:tracking-[0.2em] uppercase ${
               accent ? 'text-accent-ink font-semibold' : 'text-ink-muted'
             }`}
           >
@@ -184,7 +212,7 @@ export function ScrollKineticMarquee() {
   ];
 
   return (
-    <div className="relative py-5 border-y border-hairline bg-band backdrop-blur-md overflow-hidden">
+    <div className="relative py-4 sm:py-5 border-y border-hairline bg-band backdrop-blur-md overflow-hidden">
       <VelocityMarqueeRow items={rowOne} baseVelocity={-2.8} accent />
       <VelocityMarqueeRow items={rowTwo} baseVelocity={2.4} />
     </div>
@@ -203,10 +231,10 @@ export function TracingBeam({ children }: { children: ReactNode }) {
 
   return (
     <div ref={ref} className="relative max-w-4xl mx-auto">
-      <div className="absolute left-5 md:left-8 top-2 bottom-2 w-[2px] bg-hairline rounded-full" />
+      <div className="absolute left-4 sm:left-5 md:left-8 top-2 bottom-2 w-[2px] bg-hairline rounded-full" />
       <motion.div
         style={{ scaleY }}
-        className="absolute left-5 md:left-8 top-2 bottom-2 w-[2px] origin-top rounded-full bg-gradient-to-b from-tuscan via-accent-ink to-ink shadow-[0_0_14px_rgba(245,203,92,0.55)]"
+        className="absolute left-4 sm:left-5 md:left-8 top-2 bottom-2 w-[2px] origin-top rounded-full bg-gradient-to-b from-tuscan via-accent-ink to-ink shadow-[0_0_14px_rgba(245,203,92,0.55)]"
       />
       <div className="relative">{children}</div>
     </div>

@@ -31,9 +31,9 @@ export function Contact() {
           description="Have a project in mind? Let's discuss how I can help bring your vision to life."
         />
 
-        <div className="grid lg:grid-cols-2 gap-10 max-w-4xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 max-w-4xl mx-auto">
           <ParallaxLayer offset={20}>
-            <SpotlightBentoCard maxTilt={4} className="p-6 md:p-7 glass-elevated">
+            <SpotlightBentoCard maxTilt={4} className="p-5 sm:p-6 md:p-7 glass-elevated">
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
@@ -170,10 +170,10 @@ export function Contact() {
                 </div>
               </SpotlightBentoCard>
 
-              <SpotlightBentoCard maxTilt={5} className="p-6">
+              <SpotlightBentoCard maxTilt={5} className="p-5 sm:p-6">
                 <h3 className="text-lg font-semibold text-ink mb-4">Connect Online</h3>
-                <div className="flex gap-3">
-                  <a href={portfolioData.social[1].url} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 p-3 rounded-xl bg-chip border border-hairline text-ink-muted hover:text-accent-ink hover:border-tuscan/50 transition-all">
+                <div className="flex flex-wrap sm:flex-nowrap gap-2.5 sm:gap-3">
+                  <a href={portfolioData.social[1].url} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-[96px] flex items-center justify-center gap-2 p-3 rounded-xl bg-chip border border-hairline text-ink-muted hover:text-accent-ink hover:border-tuscan/50 transition-all">
                     <Globe className="w-4 h-4" />
                     <span className="text-sm">LinkedIn</span>
                   </a>

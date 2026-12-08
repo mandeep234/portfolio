@@ -24,7 +24,7 @@ export function FrontendExpertise() {
           description="Deep expertise in modern frontend architecture, design systems, and enterprise UI development."
         />
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {expertise.map((item, i) => (
             <motion.div
               key={item.title}

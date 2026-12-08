@@ -1,4 +1,4 @@
-import { useRef, useMemo, useState } from 'react';
+import { useEffect, useRef, useMemo, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import {
   Float,
@@ -294,6 +294,7 @@ function ArchitecturalSculpture({
   onSelectPillar,
   onCoreClick,
   isDark,
+  stageScale,
 }: {
   mode: CoreMode;
   pulseTrigger: number;
@@ -303,6 +304,7 @@ function ArchitecturalSculpture({
   onSelectPillar: (id: string) => void;
   onCoreClick: () => void;
   isDark: boolean;
+  stageScale: number;
 }) {
   const coreRef = useRef<THREE.Mesh>(null);
   const innerRef = useRef<THREE.Mesh>(null);
@@ -380,7 +382,7 @@ function ArchitecturalSculpture({
   );
 
   return (
-    <group position={[0, 0.28, 0]}>
+    <group position={[0, 0.24, 0]} scale={stageScale}>
       <Float speed={1.4} rotationIntensity={0.18} floatIntensity={0.3}>
         {/* Interactive Central Resume Core */}
         <mesh
@@ -497,7 +499,17 @@ export function HeroCore3D() {
   const [expanded, setExpanded] = useState<boolean>(false);
   const [autoOrbit, setAutoOrbit] = useState<boolean>(true);
   const [pulseTrigger, setPulseTrigger] = useState(0);
+  const [isCompactStage, setIsCompactStage] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 460 : false
+  );
   const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '200px' });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onResize = () => setIsCompactStage(window.innerWidth < 460);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const selectedPillar = RESUME_PILLARS.find(p => p.id === selectedId) ?? RESUME_PILLARS[0];
 
@@ -514,7 +526,7 @@ export function HeroCore3D() {
   };
 
   return (
-    <div ref={ref} className="relative w-full h-[500px] sm:h-[540px] lg:h-[580px] rounded-3xl glass-elevated overflow-hidden flex flex-col">
+    <div ref={ref} className="relative w-full h-[460px] sm:h-[520px] lg:h-[580px] rounded-2xl sm:rounded-3xl glass-elevated overflow-hidden flex flex-col">
       <div
         className="pointer-events-none absolute inset-0"
         style={{
@@ -523,20 +535,21 @@ export function HeroCore3D() {
       />
 
       {/* Top Interactive Bar */}
-      <div className="relative z-20 p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass text-[11px] font-mono text-ink">
+      <div className="relative z-20 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full glass text-[10px] sm:text-[11px] font-mono text-ink">
           <span className="w-2 h-2 rounded-full bg-tuscan animate-pulse" />
-          <span>INTERACTIVE RESUME CORE</span>
+          <span className="sm:hidden">RESUME CORE</span>
+          <span className="hidden sm:inline">INTERACTIVE RESUME CORE</span>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <div className="flex items-center gap-0.5 p-1 rounded-xl glass">
+        <div className="flex items-center gap-1 sm:gap-1.5">
+          <div className="flex items-center gap-0.5 p-0.5 sm:p-1 rounded-xl glass">
             {(['sculpted', 'liquid', 'wireframe'] as CoreMode[]).map(m => (
               <button
                 key={m}
                 type="button"
                 onClick={() => setMode(m)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-medium capitalize transition-all cursor-pointer ${
+                className={`px-2 sm:px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-medium capitalize transition-all cursor-pointer ${
                   mode === m ? 'bg-tuscan text-carbon font-semibold' : 'text-ink-muted hover:text-ink'
                 }`}
               >
@@ -550,7 +563,7 @@ export function HeroCore3D() {
             onClick={() => setExpanded(e => !e)}
             title={expanded ? 'Compact orbit' : 'Expand orbit'}
             aria-label={expanded ? 'Compact orbit' : 'Expand orbit'}
-            className="p-2 rounded-xl glass glass-hover text-ink-muted hover:text-accent-ink cursor-pointer"
+            className="p-1.5 sm:p-2 rounded-xl glass glass-hover text-ink-muted hover:text-accent-ink cursor-pointer"
           >
             {expanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Expand className="w-3.5 h-3.5" />}
           </button>
@@ -560,7 +573,7 @@ export function HeroCore3D() {
             onClick={() => setAutoOrbit(a => !a)}
             title={autoOrbit ? 'Pause rotation' : 'Resume rotation'}
             aria-label={autoOrbit ? 'Pause rotation' : 'Resume rotation'}
-            className="p-2 rounded-xl glass glass-hover text-ink-muted hover:text-accent-ink cursor-pointer"
+            className="p-1.5 sm:p-2 rounded-xl glass glass-hover text-ink-muted hover:text-accent-ink cursor-pointer"
           >
             {autoOrbit ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
           </button>
@@ -570,7 +583,7 @@ export function HeroCore3D() {
       {/* Interactive 3D Stage */}
       <div className="relative flex-1 min-h-0">
         {inView && (
-          <Canvas camera={{ position: [0, 0.35, 6.2], fov: 44 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
+          <Canvas camera={{ position: [0, 0.35, isCompactStage ? 6.8 : 6.2], fov: 44 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
             <ambientLight intensity={isDark ? 0.55 : 0.85} />
             <directionalLight position={[5, 6, 5]} intensity={1.4} color={PALETTE.linen} />
             <pointLight position={[4, 3, 4]} intensity={2.2} color={PALETTE.tuscan} />
@@ -584,10 +597,13 @@ export function HeroCore3D() {
               onSelectPillar={handleSelectPillar}
               onCoreClick={handleCoreClick}
               isDark={isDark}
+              stageScale={isCompactStage ? 0.82 : 1}
             />
             <OrbitControls
               enableZoom={false}
               enablePan={false}
+              minPolarAngle={Math.PI * 0.25}
+              maxPolarAngle={Math.PI * 0.72}
               autoRotate={autoOrbit}
               autoRotateSpeed={0.45}
               dampingFactor={0.07}

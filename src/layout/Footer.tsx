@@ -19,9 +19,9 @@ function LinkedinIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="border-t border-hairline bg-canvas pb-20 md:pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+    <footer className="border-t border-hairline bg-canvas pb-10 md:pb-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mb-8">
           <div>
             <a href="#home" className="text-xl font-bold text-ink">
               Mandeep <span className="text-accent-ink">Singh</span>

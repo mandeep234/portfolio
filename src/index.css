@@ -94,13 +94,14 @@
     scroll-behavior: smooth;
     background-color: var(--surface-page);
     color: var(--ink-primary);
+    overflow-x: clip;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
   body {
     background-color: var(--surface-page);
     color: var(--ink-primary);
     @apply font-sans antialiased selection:bg-tuscan/35 selection:text-carbon;
-    overflow-x: hidden;
+    overflow-x: clip;
     transition: background-color 0.35s ease, color 0.35s ease;
   }
   h1, h2, h3, h4, .font-display {
@@ -156,8 +157,10 @@
     background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
     background-size: 24px 24px;
   }
-  .section-padding { @apply px-4 sm:px-6 lg:px-8 py-20 md:py-28; }
+  .section-padding { @apply px-4 sm:px-6 lg:px-8 py-14 sm:py-20 md:py-28; }
   .max-w-content { @apply max-w-7xl mx-auto; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .perspective-1000 { perspective: 1000px; }
   .preserve-3d { transform-style: preserve-3d; }
   .backface-hidden { backface-visibility: hidden; }

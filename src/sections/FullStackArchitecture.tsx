@@ -30,7 +30,7 @@ export function FullStackArchitecture() {
         />
 
         <div className="relative max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             {layers.map((layer, i) => {
               const isSelected = i === selectedIndex;
               return (
@@ -45,7 +45,7 @@ export function FullStackArchitecture() {
                   <SpotlightBentoCard
                     maxTilt={9}
                     onClick={() => setSelectedIndex(i)}
-                    className={`p-4 text-center cursor-pointer group ${
+                    className={`p-3 sm:p-4 text-center cursor-pointer group ${
                       isSelected ? 'glass-elevated ring-1 ring-tuscan/60' : ''
                     }`}
                   >
@@ -53,13 +53,13 @@ export function FullStackArchitecture() {
                       <span>0{i + 1}</span>
                       {isSelected && <span className="w-2 h-2 rounded-full bg-tuscan animate-pulse" />}
                     </div>
-                    <div className={`w-11 h-11 mx-auto rounded-xl flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-110 ${
+                    <div className={`w-10 h-10 sm:w-11 sm:h-11 mx-auto rounded-xl flex items-center justify-center mb-2.5 sm:mb-3 transition-transform duration-300 group-hover:scale-110 ${
                       isSelected ? 'bg-tuscan text-carbon' : 'bg-chip border border-tuscan/30 text-accent-ink'
                     }`}>
-                      <layer.icon className="w-5 h-5" />
+                      <layer.icon className="w-4 h-4 sm:w-5 sm:h-5" />
                     </div>
-                    <h4 className="text-sm font-semibold text-ink mb-1">{layer.label}</h4>
-                    <p className="text-[11px] text-ink-muted">{layer.description}</p>
+                    <h4 className="text-xs sm:text-sm font-semibold text-ink mb-1 break-words">{layer.label}</h4>
+                    <p className="text-[10px] sm:text-[11px] text-ink-muted break-words">{layer.description}</p>
                   </SpotlightBentoCard>
                 </motion.div>
               );

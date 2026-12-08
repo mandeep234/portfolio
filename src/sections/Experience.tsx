@@ -23,13 +23,13 @@ export function Experience() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.55, delay: i * 0.12 }}
-              className="relative pl-14 md:pl-20 pb-12 last:pb-0"
+              className="relative pl-12 sm:pl-14 md:pl-20 pb-8 sm:pb-12 last:pb-0"
             >
-              <div className="absolute left-1 md:left-3.5 top-2 w-9 h-9 rounded-full glass-elevated flex items-center justify-center">
-                <Briefcase className="w-4 h-4 text-accent-ink" />
+              <div className="absolute left-0 sm:left-1 md:left-3.5 top-2 w-8 h-8 sm:w-9 sm:h-9 rounded-full glass-elevated flex items-center justify-center">
+                <Briefcase className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent-ink" />
               </div>
 
-              <SpotlightBentoCard maxTilt={5} className="p-6 md:p-8 group">
+              <SpotlightBentoCard maxTilt={5} className="p-4 sm:p-6 md:p-8 group">
                 <div className="flex flex-wrap items-center gap-3 mb-3">
                   <h3 className="text-xl md:text-2xl font-bold text-ink">{exp.company}</h3>
                   <Badge variant="accent">{exp.role}</Badge>
