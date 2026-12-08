@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+:root {
+  /* Core 5-Color Palette */
+  --alabaster-grey: #cfdbd5ff;
+  --soft-linen: #e8eddfff;
+  --tuscan-sun: #f5cb5cff;
+  --carbon-black: #242423ff;
+  --graphite: #333533ff;
+
+  /* Dark Mode Semantic Surfaces & Inks (Default) */
+  --surface-page: var(--carbon-black);
+  --surface-band: rgba(51, 53, 51, 0.36);
+  --surface-chip: rgba(36, 36, 35, 0.85);
+  --surface-nav: rgba(36, 36, 35, 0.86);
+  --ink-primary: var(--soft-linen);
+  --ink-secondary: var(--alabaster-grey);
+  --ink-accent: var(--tuscan-sun);
+  --ink-accent-soft: #fae094;
+  --border-hairline: rgba(207, 219, 213, 0.14);
+  --border-accent: rgba(245, 203, 92, 0.32);
+  --glass-bg: linear-gradient(145deg, rgba(51, 53, 51, 0.74) 0%, rgba(36, 36, 35, 0.84) 100%);
+  --glass-elevated-bg: linear-gradient(145deg, rgba(51, 53, 51, 0.92) 0%, rgba(36, 36, 35, 0.95) 100%);
+  --glass-inset: rgba(232, 237, 223, 0.08);
+  --glass-shadow: rgba(0, 0, 0, 0.55);
+  --spotlight-core: rgba(245, 203, 92, 0.16);
+  --spotlight-edge: rgba(207, 219, 213, 0.06);
+  --grid-line: rgba(207, 219, 213, 0.055);
+  --dot-color: rgba(207, 219, 213, 0.18);
+  --grad-heading: linear-gradient(120deg, #e8eddf 0%, #f5cb5c 52%, #cfdbd5 100%);
+  --grad-gold: linear-gradient(120deg, #fae094 0%, #f5cb5c 55%, #d9aa32 100%);
+}
+
+:root.light {
+  /* Light Mode Semantic Surfaces & Inks using Soft Linen & Alabaster Grey */
+  --surface-page: var(--soft-linen);
+  --surface-band: rgba(207, 219, 213, 0.55);
+  --surface-chip: rgba(232, 237, 223, 0.92);
+  --surface-nav: rgba(232, 237, 223, 0.88);
+  --ink-primary: var(--carbon-black);
+  --ink-secondary: var(--graphite);
+  --ink-accent: #9b6c07;
+  --ink-accent-soft: #b8820d;
+  --border-hairline: rgba(36, 36, 35, 0.14);
+  --border-accent: rgba(155, 108, 7, 0.35);
+  --glass-bg: linear-gradient(145deg, rgba(246, 248, 242, 0.82) 0%, rgba(207, 219, 213, 0.62) 100%);
+  --glass-elevated-bg: linear-gradient(145deg, rgba(250, 251, 247, 0.94) 0%, rgba(207, 219, 213, 0.84) 100%);
+  --glass-inset: rgba(255, 255, 255, 0.75);
+  --glass-shadow: rgba(36, 36, 35, 0.12);
+  --spotlight-core: rgba(245, 203, 92, 0.28);
+  --spotlight-edge: rgba(51, 53, 51, 0.06);
+  --grid-line: rgba(36, 36, 35, 0.06);
+  --dot-color: rgba(51, 53, 51, 0.18);
+  --grad-heading: linear-gradient(120deg, #242423 0%, #9b6c07 52%, #333533 100%);
+  --grad-gold: linear-gradient(120deg, #b8820d 0%, #9b6c07 55%, #734f03 100%);
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Requested Palette Tokens */
+  --color-alabaster: var(--alabaster-grey);
+  --color-linen: var(--soft-linen);
+  --color-tuscan: var(--tuscan-sun);
+  --color-carbon: var(--carbon-black);
+  --color-graphite: var(--graphite);
+
+  /* Adaptive Semantic Tokens */
+  --color-canvas: var(--surface-page);
+  --color-band: var(--surface-band);
+  --color-chip: var(--surface-chip);
+  --color-navbg: var(--surface-nav);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-secondary);
+  --color-accent-ink: var(--ink-accent);
+  --color-hairline: var(--border-hairline);
+
+  /* Legacy Aliases */
+  --color-deep-900: var(--surface-page);
+  --color-deep-800: var(--graphite);
+  --color-accent: var(--tuscan-sun);
+  --color-accent-light: var(--ink-accent-soft);
+  --color-neon: var(--alabaster-grey);
+}
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(245, 203, 92, 0.45) var(--surface-page);
+  }
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  body {
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    @apply font-sans antialiased selection:bg-tuscan/35 selection:text-carbon;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-image: var(--grad-heading);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-gold {
+    background-image: var(--grad-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-hairline);
+    box-shadow: inset 0 1px 0 0 var(--glass-inset), 0 14px 36px -14px var(--glass-shadow);
+  }
+  .glass-elevated {
+    background: var(--glass-elevated-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--border-accent);
+    box-shadow: inset 0 1px 0 0 var(--glass-inset), 0 20px 50px -18px var(--glass-shadow);
+  }
+  .glass-hover {
+    @apply transition-all duration-300;
+  }
+  .glass-hover:hover {
+    border-color: rgba(245, 203, 92, 0.55);
+    box-shadow: inset 0 1px 0 0 var(--glass-inset), 0 16px 38px -12px rgba(245, 203, 92, 0.2);
+  }
+  .glow-tuscan {
+    box-shadow: 0 0 28px rgba(245, 203, 92, 0.22), 0 0 60px rgba(207, 219, 213, 0.1);
+  }
+  .bg-grid-architectural {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-dot-matrix {
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .section-padding { @apply px-4 sm:px-6 lg:px-8 py-20 md:py-28; }
+  .max-w-content { @apply max-w-7xl mx-auto; }
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
